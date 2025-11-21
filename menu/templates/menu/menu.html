@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باغ رستوران لونا - منو</title>
+    <link rel="stylesheet" href="{% static 'menu/css/style.css' %}">
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="restaurant-name">باغ رستوران لونا</div>
+            <div class="restaurant-subtitle">طعم اصیل و فضایی دل‌انگیز</div>
+        </div>
+
+        <!-- منو بر اساس دسته‌بندی -->
+        <div class="categories">
+            {% if categories %}
+                {% for category in categories %}
+                    <div class="category-section">
+                        <h2 class="category-name">{{ category.name }}</h2>
+
+                        {% if category.items.all %}
+                            <div class="menu-items">
+                                {% for item in category.items.all %}
+                                    <div class="menu-item">
+                                        <div class="menu-item-wrapper">
+                                            <!-- تصویر سمت چپ -->
+                                            {% if item.image %}
+                                                <div class="item-image">
+                                                    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                                                </div>
+                                            {% endif %}
+
+                                            <!-- محتوا سمت راست -->
+                                            <div class="item-content">
+                                                <div class="item-name">{{ item.name }}</div>
+                                                <div class="item-description">
+                                                    {{ item.description }}
+                                                </div>
+                                                {% if not item.available %}
+                                                    <span class="item-status">موجود نیست</span>
+                                                {% else %}
+                                                    <span class="item-price">{{ item.price|floatformat:0 }} تومان</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="empty-category">هیچ آیتمی در این دسته وجود ندارد.</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-menu">هیچ آیتمی ثبت نشده</p>
+            {% endif %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            ساخته شده با ♥ توسط تیم لونا
+        </div>
+    </div>
+</body>
+</html>
